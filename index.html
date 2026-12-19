@@ -314,6 +314,7 @@
         <p class="muted">Pick a time and we'll talk for a short while about where you are and what you're aiming for. Your first three calls are free, and there's no pressure to buy anything.</p>
         <div class="btn-row"><a class="btn btn-primary" href="https://calendly.com/gabhinavsiddharth/30min" target="_blank" rel="noopener">Pick a time on Calendly</a></div>
         <p class="small" style="margin-top:14px">Bookings are handled through Calendly. I only use the details you share to arrange and run our calls.</p>
+        <p style="margin:14px 0 0">Or call me directly on <a href="tel:+918527481898">+91 85274 81898</a></p>
       </div>
     </div>
   </section>
@@ -394,6 +395,8 @@ const SITE = {
   calendlyUrl: 'https://calendly.com/gabhinavsiddharth/30min',
   formspreeId: 'xjyrelbz',
   contactEmail: '',
+  phone: '+918527481898',
+  phoneDisplay: '+91 85274 81898',
   redditUrl: '',
   linkedinUrl: '',
   testimonials: [
@@ -440,6 +443,7 @@ function renderCalendly() {
 
 function renderFooter() {
   const items = [];
+  if (SITE.phone) items.push(el('li', {}, el('a', { href: 'tel:' + SITE.phone }, 'Call ' + SITE.phoneDisplay)));
   if (SITE.contactEmail) items.push(el('li', {}, el('a', { href: 'mailto:' + SITE.contactEmail }, SITE.contactEmail)));
   if (SITE.redditUrl) items.push(el('li', {}, el('a', { href: SITE.redditUrl, target: '_blank', rel: 'noopener' }, 'Reddit')));
   if (SITE.linkedinUrl) items.push(el('li', {}, el('a', { href: SITE.linkedinUrl, target: '_blank', rel: 'noopener' }, 'LinkedIn')));
