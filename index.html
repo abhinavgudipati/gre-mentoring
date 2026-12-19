@@ -154,12 +154,13 @@
   </section>
 
   <!-- 2. Pilot availability -->
-  <section class="pilot" id="pilot" aria-labelledby="pilot-heading" hidden>
+  <section class="pilot" id="pilot" aria-labelledby="pilot-heading">
     <div class="wrap">
       <div class="pilot-box">
-        <h2 id="pilot-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Pilot availability</h2>
-        <p class="pilot-text" id="pilot-text">7 of 10 pilot spots taken</p>
-        <div class="bar" role="progressbar" id="pilot-bar" aria-label="Pilot spots taken" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7"><span id="pilot-fill"></span></div>
+        <h2 id="pilot-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Package waitlist</h2>
+        <p class="pilot-text" id="pilot-text">7 people are already working with me.</p>
+        <p class="small" style="margin:0 0 14px">Join the waitlist for the next places on the ₹5,000 package.</p>
+        <a class="btn btn-ghost" href="#signup">Join the waitlist</a>
       </div>
     </div>
   </section>
@@ -310,12 +311,12 @@
       <div class="resource">
         <p class="eyebrow">Free download</p>
         <h2 id="signup-heading">Get the GRE Comeback Booklet, introductory edition</h2>
-        <p class="muted">Leave your email and I will send you the introductory edition. It is a short version of the plan I used, for anyone rebuilding their GRE preparation.</p>
+        <p class="muted">Leave your email to get the introductory edition, a short version of the plan I used for rebuilding GRE preparation. You can also use this form to join the waitlist for the ₹5,000 package.</p>
         <form class="signup" id="signup-form" method="POST" action="#">
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_subject" value="Booklet or pilot waitlist sign-up">
+          <input type="hidden" name="_subject" value="Booklet or package waitlist sign-up">
           <button class="btn btn-primary" id="signup-btn" type="submit">Send me the booklet</button>
           <p id="signup-note" role="status"></p>
           <p id="signup-status" role="status" aria-live="polite"></p>
@@ -388,8 +389,7 @@
 <script>
 /* ============================================================
    SITE CONFIGURATION. Edit only this block.
-   - pilot.spotsTaken / pilot.totalSpots: update these by hand.
-     When spotsTaken reaches totalSpots, the page shows the waitlist.
+   - pilot.spotsTaken: the number of people already working with you. Update by hand.
    - formspreeId: the ID from your Formspree form URL
      (https://formspree.io/f/XXXX, so the ID is XXXX). Leave '' until you have one.
    - contactEmail, redditUrl, linkedinUrl: leave '' to hide them.
@@ -397,7 +397,7 @@
      permission to publish. Each needs { quote, attribution }.
    ============================================================ */
 const SITE = {
-  pilot: { spotsTaken: 7, totalSpots: 10 },
+  pilot: { spotsTaken: 7 },
   bookingUrl: 'https://calendly.com/gabhinavsiddharth/30min',
   calendlyUrl: 'https://calendly.com/gabhinavsiddharth/30min',
   formspreeId: 'xjyrelbz',
@@ -419,32 +419,9 @@ const el = (tag, attrs = {}, children = []) => {
   return n;
 };
 
-/* ---------- pilot counter ---------- */
-function renderPilot() {
-  const { spotsTaken, totalSpots } = SITE.pilot;
-  const full = spotsTaken >= totalSpots;
-  const pct = Math.min(100, Math.round((spotsTaken / totalSpots) * 100));
-
-  $('#pilot-text').textContent = full
-    ? 'Pilot full. Join the waitlist'
-    : `${spotsTaken} of ${totalSpots} pilot spots taken`;
-
-  const bar = $('#pilot-bar');
-  bar.setAttribute('aria-valuemax', totalSpots);
-  bar.setAttribute('aria-valuenow', Math.min(spotsTaken, totalSpots));
-  $('#pilot-fill').style.width = pct + '%';
-
-  const cta = $('#pilot-cta');
-  if (full) {
-    cta.textContent = 'Join the waitlist';
-    cta.setAttribute('href', '#signup');
-    cta.removeAttribute('target');
-  } else {
-    cta.textContent = 'Apply for the free pilot';
-    cta.setAttribute('href', SITE.bookingUrl);
-    cta.setAttribute('target', '_blank');
-    cta.setAttribute('rel', 'noopener');
-  }
+/* ---------- package waitlist ---------- */
+function renderWaitlist() {
+  $('#pilot-text').textContent = `${SITE.pilot.spotsTaken} people are already working with me.`;
 }
 
 /* ---------- testimonials ---------- */
@@ -513,6 +490,7 @@ function setupForm() {
   });
 }
 
+renderWaitlist();
 renderTestimonials();
 renderFooter();
 renderCalendly();
