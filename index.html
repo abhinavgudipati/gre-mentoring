@@ -433,11 +433,6 @@ function renderTestimonials() {
 /* ---------- footer ---------- */
 function renderCalendly() {
   if (!SITE.calendlyUrl) return;
-  const cal = $('#calendly-cta');
-  cal.href = SITE.calendlyUrl;
-  cal.target = '_blank';
-  cal.rel = 'noopener';
-  cal.hidden = false;
   $('#footer-links').append(el('li', {}, el('a', { href: SITE.calendlyUrl, target: '_blank', rel: 'noopener' }, 'Book a call on Calendly')));
 }
 
