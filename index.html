@@ -406,8 +406,8 @@ const SITE = {
   redditUrl: '',
   linkedinUrl: '',
   testimonials: [
-    { quote: 'Placeholder. Replace with genuine participant feedback once you have permission to publish it.', attribution: 'Placeholder attribution, to be added' },
-    { quote: 'Placeholder. Replace with genuine participant feedback once you have permission to publish it.', attribution: 'Placeholder attribution, to be added' }
+    { quote: 'He explained everything clearly and made it easy to follow. He corrected many mistakes in my old resume, and now it looks neat and professional. He also taught me how to write things in a better way.', attribution: 'Ridhhin G., mentee' },
+    { quote: 'I was particularly impressed by his ability to write business cases, communicate and articulate ideas effortlessly. That skill often takes years to develop.', attribution: 'Mukul H., former colleague' }
   ]
 };
 
@@ -452,9 +452,8 @@ function renderPilot() {
 function renderTestimonials() {
   const list = $('#testimonials-list');
   list.replaceChildren(...SITE.testimonials.map((t) =>
-    el('figure', { class: 'placeholder', style: 'margin:0' }, [
-      el('span', { class: 'tag' }, 'Placeholder'),
-      el('p', {}, t.quote),
+    el('figure', { class: 'card', style: 'margin:0' }, [
+      el('p', {}, '“' + t.quote + '”'),
       el('figcaption', { class: 'small' }, t.attribution)
     ])
   ));
