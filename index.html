@@ -220,7 +220,7 @@
           <span class="tag">Free</span>
           <h3>Introductory call</h3>
           <p>A 20-minute conversation to understand your goals, where you are now and what feels hardest. No obligation to buy anything.</p>
-          <div class="cta-wrap"><a class="btn btn-primary" href="https://topmate.io/abhinavbuilds/" target="_blank" rel="noopener">Book a free call</a></div>
+          <div class="cta-wrap"><a class="btn btn-primary" href="https://topmate.io/abhinavbuilds/" target="_blank" rel="noopener">Book a free call</a> <a class="btn btn-ghost" id="calendly-cta" href="#" hidden>Or book on Calendly</a></div>
         </article>
 
         <article class="card" id="pilot-card">
@@ -400,6 +400,7 @@
 const SITE = {
   pilot: { spotsTaken: 7, totalSpots: 10 },
   bookingUrl: 'https://topmate.io/abhinavbuilds/',
+  calendlyUrl: 'https://calendly.com/gabhinavsiddharth/30min',
   formspreeId: 'xjyrelbz',
   contactEmail: '',
   redditUrl: '',
@@ -460,6 +461,16 @@ function renderTestimonials() {
 }
 
 /* ---------- footer ---------- */
+function renderCalendly() {
+  if (!SITE.calendlyUrl) return;
+  const cal = $('#calendly-cta');
+  cal.href = SITE.calendlyUrl;
+  cal.target = '_blank';
+  cal.rel = 'noopener';
+  cal.hidden = false;
+  $('#footer-links').append(el('li', {}, el('a', { href: SITE.calendlyUrl, target: '_blank', rel: 'noopener' }, 'Book a call on Calendly')));
+}
+
 function renderFooter() {
   const items = [];
   if (SITE.contactEmail) items.push(el('li', {}, el('a', { href: 'mailto:' + SITE.contactEmail }, SITE.contactEmail)));
@@ -507,6 +518,7 @@ function setupForm() {
 renderPilot();
 renderTestimonials();
 renderFooter();
+renderCalendly();
 setupForm();
 </script>
 </body>
