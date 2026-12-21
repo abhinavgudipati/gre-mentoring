@@ -545,7 +545,7 @@ function renderTestimonials() {
   track.replaceChildren(...SITE.testimonials.map((t) =>
     t.image
       ? el('figure', { class: 'card review-shot', style: 'margin:0' }, [
-          el('img', { src: t.image, alt: t.alt, loading: 'lazy', width: '1179', height: '1000' })
+          el('img', { src: t.image, alt: t.alt, width: '1179', height: '1000' })
         ])
       : el('figure', { class: 'card', style: 'margin:0' }, [
           el('p', { style: 'white-space:pre-line' }, '“' + t.quote + '”'),
