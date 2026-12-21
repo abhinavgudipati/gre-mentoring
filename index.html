@@ -132,6 +132,13 @@
   footer ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
   footer .privacy { font-size: 0.9rem; }
 
+  /* sticky booking button, phones only */
+  .sticky-cta { display: none; }
+  @media (max-width: 679px) {
+    .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+    .sticky-cta .btn { width: 100%; }
+    body { padding-bottom: 84px; }
+  }
   /* the hidden helper for dynamic bits */
   [hidden] { display: none !important; }
 
@@ -319,10 +326,9 @@
         </article>
 
         <article class="card">
-          <span class="tag">Free introductory edition</span>
+          <span class="tag">Included with a subscription</span>
           <h3>The GRE Comeback Booklet</h3>
-          <p>The system I built for myself while I was rebuilding. It has a simple plan, an error-log template, a way to review mock tests, a vocab tracker and a weekly progress sheet. I'll send you the free introductory edition after our first call.</p>
-          <div class="cta-wrap"><a class="btn btn-ghost" href="https://calendly.com/gabhinavsiddharth/30min" target="_blank" rel="noopener">Book a call</a></div>
+          <p>The system I built for myself while I was rebuilding. It has a simple plan, an error-log template, a way to review mock tests, a vocab tracker and a weekly progress sheet. I send the introductory edition when you begin a monthly subscription with me.</p>
         </article>
 
       </div>
@@ -387,12 +393,16 @@
       <p class="eyebrow">Questions</p>
       <h2 id="faq-heading">Frequently asked questions</h2>
       <details>
-        <summary>Why is it free?</summary>
-        <p>I got help when I needed it, and I want to pass that on. The first three calls are free, and I'm happy to explain what each option includes if you'd like to carry on.</p>
-      </details>
-      <details>
         <summary>Is it really free?</summary>
         <p>Yes, for your first three calls. After that, GRE accountability is about ₹2,500 (about $30) a month, and GRE and application support is about ₹5,000 (about $60) a month. I'll always tell you the terms before you commit to anything.</p>
+      </details>
+      <details>
+        <summary>Can I cancel my monthly plan?</summary>
+        <p>Yes. Message me on WhatsApp before your next payment date and I'll stop the plan. It runs until the end of the month you've paid for. Payments for part months aren't refunded.</p>
+      </details>
+      <details>
+        <summary>Why is it free?</summary>
+        <p>I got help when I needed it, and I want to pass that on. The first three calls are free, and I'm happy to explain what each option includes if you'd like to carry on.</p>
       </details>
       <details>
         <summary>Who is this for?</summary>
@@ -405,10 +415,6 @@
       <details>
         <summary>Do you help with PhD applications?</summary>
         <p>I can help you think through your research interests, what to look for in a programme and how to plan the application. I'm a pre-doctoral research associate in finance, so I'll be clear about where my experience helps most.</p>
-      </details>
-      <details>
-        <summary>Can I cancel my monthly plan?</summary>
-        <p>Yes. Message me on WhatsApp before your next payment date and I'll stop the plan. It runs until the end of the month you've paid for. Payments for part months aren't refunded.</p>
       </details>
       <details>
         <summary>Is this a substitute for mental health support?</summary>
@@ -564,5 +570,6 @@ renderTestimonials();
 renderFooter();
 renderCalendly();
 </script>
+  <div class="sticky-cta"><a class="btn btn-primary" href="https://calendly.com/gabhinavsiddharth/30min" target="_blank" rel="noopener">Book a free call</a></div>
 </body>
 </html>
