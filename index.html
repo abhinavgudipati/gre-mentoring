@@ -107,6 +107,12 @@
   .placeholder { border: 2px dashed var(--line); border-radius: 16px; padding: 22px; background: transparent; }
   .placeholder .tag { background: transparent; border: 1px dashed var(--warn); color: var(--warn); }
   .placeholder p { color: var(--muted); font-style: italic; }
+  .carousel { margin-top: 24px; }
+  .carousel-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-track > figure { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; }
+  @media (min-width: 680px) { .carousel-track > figure { flex-basis: calc(50% - 7px); } }
+  .carousel-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 
   /* resource form */
   .resource { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
@@ -361,9 +367,16 @@
   <!-- 7. Testimonials -->
   <section id="testimonials" aria-labelledby="testimonials-heading">
     <div class="wrap">
-      <p class="eyebrow">Feedback</p>
-      <h2 id="testimonials-heading">What people say</h2>
-      <div class="grid two" id="testimonials-list"></div>
+      <p class="eyebrow">Recommendations</p>
+      <h2 id="testimonials-heading">Recommendations from colleagues and mentees</h2>
+      <div class="carousel">
+        <div class="carousel-track" id="testimonials-list" tabindex="0" aria-label="Recommendations"></div>
+        <div class="carousel-nav">
+          <button type="button" class="btn btn-ghost" id="prev-review" aria-label="Previous recommendation">Previous</button>
+          <span class="small" id="review-count" aria-live="polite"></span>
+          <button type="button" class="btn btn-ghost" id="next-review" aria-label="Next recommendation">Next</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -502,7 +515,19 @@ const SITE = {
   linkedinUrl: '',
   testimonials: [
     { quote: 'He explained everything clearly and made it easy to follow. He corrected many mistakes in my old resume, and now it looks neat and professional. He also taught me how to write things in a better way.', attribution: 'B. Tarun, mentee' },
-    { quote: 'I was particularly impressed by his ability to write business cases, communicate and articulate ideas effortlessly. That skill often takes years to develop.', attribution: 'Mukul H., former colleague' }
+    { quote: `I have been fortunate to have Abhinav as a mentor. He introduced me to ISB and has since guided me through every pathway open to me there. Whenever I am in doubt, he is the first person I reach out to, and I owe much of my progress to his guidance.
+
+What I admire most is his work ethic. He is dedicated and committed to whatever he takes on, and he is an original thinker who brings a fresh perspective to every problem.`, attribution: 'Neeraj Sharma, Quantitative Research' },
+    { quote: `Abhinav is an enthusiastic engineer and key learner, who brings energy to the team.
+
+He's focusing on Data Engineering, yet has had extensive Software Engineering and MLE exposure.
+
+He'd be a good fit for an engineering team focusing on feature development, considering that he's familiar with test-driven development and is curious to keep learning new skills to evolve with the ever-changing tech landscape.`, attribution: 'Mark Mc Naught, Director of AI Platform' },
+    { quote: 'Abhinav is a hard working talent. He dedicates a lot of his spare time in supporting others and building strong connections. On top of this he works diligently and is willing to learn new things. His positive mindset has helped him in many projects, impacting the team to solve issues quicker.', attribution: 'Ali Atif, ML Engineer' },
+    { quote: `Abhinav has been an exceptional asset to the team. I had the pleasure of mentoring him during our time on the pricing team, where he did fantastic work in data engineering. Driven by a strong desire to expand his expertise across Data Engineering, Data Science, and MLOps, he consistently pushed himself to learn more.
+
+Additionally, Abhinav's solid foundation in software engineering brings a unique and highly valuable skill set to the table. It was a true pleasure working with him, and he would undoubtedly be a great addition to any team.`, attribution: 'Karthikeyan Krishnamoorthy, Senior ML Engineer' },
+    { quote: `It's rare that you come across standout talent like Abhinav. I had the pleasure of working with him at the Indian School of Business, Hyderabad, collaborating on several projects. I was particularly impressed by Abhinav's ability to write business cases, communicate and articulate ideas effortlessly. That skill often takes years to develop among business professionals. And I still miss him on our basketball games, trips and night-outs. Abhinav would be an asset to any team, any employee would be lucky to have Abhinav as a team member. Abhinav earns my highest recommendation.`, attribution: 'Mukul Hatekar, former colleague' }
   ]
 };
 
@@ -522,13 +547,25 @@ function renderWaitlist() {
 
 /* ---------- testimonials ---------- */
 function renderTestimonials() {
-  const list = $('#testimonials-list');
-  list.replaceChildren(...SITE.testimonials.map((t) =>
+  const track = $('#testimonials-list');
+  track.replaceChildren(...SITE.testimonials.map((t) =>
     el('figure', { class: 'card', style: 'margin:0' }, [
-      el('p', {}, '“' + t.quote + '”'),
+      el('p', { style: 'white-space:pre-line' }, '“' + t.quote + '”'),
       el('figcaption', { class: 'small' }, t.attribution)
     ])
   ));
+  const step = () => {
+    const first = track.firstElementChild;
+    return first ? first.getBoundingClientRect().width + 14 : track.clientWidth;
+  };
+  const update = () => {
+    const i = Math.min(SITE.testimonials.length - 1, Math.round(track.scrollLeft / step()));
+    $('#review-count').textContent = `${i + 1} of ${SITE.testimonials.length}`;
+  };
+  $('#prev-review').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#next-review').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 /* ---------- footer ---------- */
