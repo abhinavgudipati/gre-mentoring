@@ -112,6 +112,8 @@
   .carousel-track::-webkit-scrollbar { display: none; }
   .carousel-track > figure { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; }
   @media (min-width: 680px) { .carousel-track > figure { flex-basis: calc(50% - 7px); } }
+  .review-shot { padding: 10px; }
+  .review-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
   .carousel-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 
   /* resource form */
@@ -515,19 +517,11 @@ const SITE = {
   linkedinUrl: '',
   testimonials: [
     { quote: 'He explained everything clearly and made it easy to follow. He corrected many mistakes in my old resume, and now it looks neat and professional. He also taught me how to write things in a better way.', attribution: 'B. Tarun, mentee' },
-    { quote: `I have been fortunate to have Abhinav as a mentor. He introduced me to ISB and has since guided me through every pathway open to me there. Whenever I am in doubt, he is the first person I reach out to, and I owe much of my progress to his guidance.
-
-What I admire most is his work ethic. He is dedicated and committed to whatever he takes on, and he is an original thinker who brings a fresh perspective to every problem.`, attribution: 'Neeraj Sharma, Quantitative Research' },
-    { quote: `Abhinav is an enthusiastic engineer and key learner, who brings energy to the team.
-
-He's focusing on Data Engineering, yet has had extensive Software Engineering and MLE exposure.
-
-He'd be a good fit for an engineering team focusing on feature development, considering that he's familiar with test-driven development and is curious to keep learning new skills to evolve with the ever-changing tech landscape.`, attribution: 'Mark Mc Naught, Director of AI Platform' },
-    { quote: 'Abhinav is a hard working talent. He dedicates a lot of his spare time in supporting others and building strong connections. On top of this he works diligently and is willing to learn new things. His positive mindset has helped him in many projects, impacting the team to solve issues quicker.', attribution: 'Ali Atif, ML Engineer' },
-    { quote: `Abhinav has been an exceptional asset to the team. I had the pleasure of mentoring him during our time on the pricing team, where he did fantastic work in data engineering. Driven by a strong desire to expand his expertise across Data Engineering, Data Science, and MLOps, he consistently pushed himself to learn more.
-
-Additionally, Abhinav's solid foundation in software engineering brings a unique and highly valuable skill set to the table. It was a true pleasure working with him, and he would undoubtedly be a great addition to any team.`, attribution: 'Karthikeyan Krishnamoorthy, Senior ML Engineer' },
-    { quote: `It's rare that you come across standout talent like Abhinav. I had the pleasure of working with him at the Indian School of Business, Hyderabad, collaborating on several projects. I was particularly impressed by Abhinav's ability to write business cases, communicate and articulate ideas effortlessly. That skill often takes years to develop among business professionals. And I still miss him on our basketball games, trips and night-outs. Abhinav would be an asset to any team, any employee would be lucky to have Abhinav as a team member. Abhinav earns my highest recommendation.`, attribution: 'Mukul Hatekar, former colleague' }
+    { image: 'reviews/neeraj-sharma.jpg', alt: 'LinkedIn recommendation from Neeraj Sharma' },
+    { image: 'reviews/mark-mc-naught.jpg', alt: 'LinkedIn recommendation from Mark Mc Naught' },
+    { image: 'reviews/ali-atif.jpg', alt: 'LinkedIn recommendation from Ali Atif' },
+    { image: 'reviews/karthikeyan-krishnamoorthy.jpg', alt: 'LinkedIn recommendation from Karthikeyan Krishnamoorthy' },
+    { image: 'reviews/mukul-hatekar.jpg', alt: 'LinkedIn recommendation from Mukul Hatekar' }
   ]
 };
 
@@ -549,10 +543,14 @@ function renderWaitlist() {
 function renderTestimonials() {
   const track = $('#testimonials-list');
   track.replaceChildren(...SITE.testimonials.map((t) =>
-    el('figure', { class: 'card', style: 'margin:0' }, [
-      el('p', { style: 'white-space:pre-line' }, '“' + t.quote + '”'),
-      el('figcaption', { class: 'small' }, t.attribution)
-    ])
+    t.image
+      ? el('figure', { class: 'card review-shot', style: 'margin:0' }, [
+          el('img', { src: t.image, alt: t.alt, loading: 'lazy', width: '1179', height: '1000' })
+        ])
+      : el('figure', { class: 'card', style: 'margin:0' }, [
+          el('p', { style: 'white-space:pre-line' }, '“' + t.quote + '”'),
+          el('figcaption', { class: 'small' }, t.attribution)
+        ])
   ));
   const step = () => {
     const first = track.firstElementChild;
